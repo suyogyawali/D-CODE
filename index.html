@@ -1,323 +1,62 @@
-<!doctype html>
 <html>
-<head>
-    <title>Uniglobe</title>
-    <link rel="shortcut icon" href="uniglobe logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header>
-        <nav class="navbar">
-            <div class="logo">
-                <img src="Uniglobelogotrans.png" alt="College logo">
+    <head>
+        <title>Firebase_form</title>
+        <link rel="stylesheet" href="stylelogin.css">
+    </head>
+    <body>
+        <div class="box">
+            <div class="form">
+                <h2>Login Form</h2>
+                <form>
+                    <div class="inputbox">
+                        <input type="text" value="" id="username" required>
+                        <span>username</span>
+                    </div>
+                    <div class="inputbox">
+                        <input type="email" value="" id="email" required>
+                        <span>E-mail</span>
+                    </div>
+                    <div class="inputbox">
+                        <input type="text" value="" id="phone" required>
+                        <span>Phone Number</span>
+                    </div>
+                    <input type="submit" value="submit" class="sub" id="submit">
+                </form>
             </div>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#student-life">Student Life</a></li>
-                <li><a href="#hods">HoDs</a></li>
-                <li><a href="#hods">MIS</a></li>
-            </ul>
-        </nav>
-    </header>
+        </div>
+        <script type="module">
+               // Import the functions you need from the SDKs you need
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/9.19.1/firebase-app.js";
+            import { getDatabase, ref, set, get, child } from "https://www.gstatic.com/firebasejs/9.19.1/firebase-database.js";
+  
+  // Your web app's Firebase configuration
+            const firebaseConfig = {
+              apiKey: "AIzaSyAkPgAR0Hs6v5oNlmxYxI2OGh-S8YA2OWU",
+              authDomain: "creativetutorial-43ba7.firebaseapp.com",
+              projectId: "creativetutorial-43ba7",
+              storageBucket: "creativetutorial-43ba7.appspot.com",
+              messagingSenderId: "52869654198",
+              appId: "1:52869654198:web:0a19740d1f26ade1066817"
+            };
 
-    <section id="home" class="landing">
-        <div class="landing-center">
-            <h1>Welcome to Uniglobe</h1>
-            <p>Your journey to excellence starts here.</p>
-        </div>
-    </section>
+  // Initialize Firebase
+            const app = initializeApp(firebaseConfig);
 
-    <section id="about" class="about-section">
-    <div class="about-columns">
-        <div class="about-col">
-            <div class="about-icon">
-                <img src="history2.jpg" alt="History Icon">
-            </div>
-            <h3>History</h3>
-            <p>
-                Uniglobe has a rich legacy of academic excellence and innovation, shaping leaders since its inception.
-            </p>
-        </div>
-        <div class="about-col">
-            <div class="about-icon">
-                <img src="aim.png" alt="Aim Icon">
-            </div>
-            <h3>Aim</h3>
-            <p>
-                Our aim is to empower students with knowledge, skills, and values for a successful future.
-            </p>
-        </div>
-        <div class="about-col">
-            <div class="about-icon">
-                <img src="vision.png" alt="Vision Icon">
-            </div>
-            <h3>Vision</h3>
-            <p>
-                We envision a vibrant academic community fostering creativity, growth, and global citizenship.
-            </p>
-        </div>
-    </div>
-</section>
+   //get ref to database services
+             const db = getDatabase(app);
 
-<section id="student-life" class="student-life-section">
-    <h2>Student Life</h2>
-    <div class="student-activities">
-        <div class="activity-card" onclick="window.location.href='eca.html'">
-            
-            <h3>ECA Activities</h3>
-            <p>Explore a variety of Extra-Curricular Activities that help students grow beyond academics.</p>
-            <a href="eca.html" class="activity-link">Learn More &rarr;</a>
-        </div>
-        <div class="activity-card" onclick="window.location.href='cca.html'">
-            
-            <h3>CCA Activities</h3>
-            <p>Discover Co-Curricular Activities designed to enhance your skills and creativity.</p>
-            <a href="cca.html" class="activity-link">Learn More &rarr;</a>
-        </div>
-    </div>
-</section>
+             document.getElementById("submit").addEventListener('click', function(e){
+              e.preventDefault();
+              set(ref(db, 'user/' + document.getElementById("username").value),
+              {
+   
+                username: document.getElementById("username").value,
+                email: document.getElementById("email").value,
+                PhoneNumber: document.getElementById("phone").value
 
-<section id="hods" class="hods-section">
-    <h2>Heads of Departments</h2>
-    <p class="hods-desc">Meet our esteemed Heads of Departments who lead with vision, expertise, and dedication.</p>
-    <div class="hods-scroll">
-        <div class="hod-card">
-            <div class="hod-img-wrap">
-                <img src="Tara-Gurung.png" alt="Mr. Tara Bahadur Gurung">
-            </div>
-            <h3>Mr. Tara Bahadur Gurung</h3>
-            <p class="hod-title">Head of Department (Biology)</p>
-        </div>
-        <div class="hod-card">
-            <div class="hod-img-wrap">
-                <img src="Jaya-Ram-Ghimire.png" alt="Mr. Jaya Ram Ghimire">
-            </div>
-            <h3>Mr. Jaya Ram Ghimire</h3>
-            <p class="hod-title">Head of Department (Chemistry)</p>
-        </div>
-        <div class="hod-card">
-            <div class="hod-img-wrap">
-                <img src="Devendra-Khadka.png" alt="Mr. Devendra Khadka">
-            </div>
-            <h3>Mr. Devendra Khadka</h3>
-            <p class="hod-title">Head of Department (Physics)</p>
-        </div>
-        <div class="hod-card">
-            <div class="hod-img-wrap">
-                <img src="Agni-Joshi.png" alt="Mr. Agni Datt Joshi">
-            </div>
-            <h3>Mr. Agni Datt Joshi</h3>
-            <p class="hod-title">Head of Department (Mathematics)</p>
-        </div>
-        <div class="hod-card">
-            <div class="hod-img-wrap">
-                <img src="Navin-Gurung.png" alt="Ms. Navin Gurung">
-            </div>
-            <h3>Ms. Navin Gurung</h3>
-            <p class="hod-title">Head of Department (Computer Science)</p>
-        </div>
-        <div class="hod-card">
-            <div class="hod-img-wrap">
-                <img src="Mahabir-Sir.png" alt="Mr. Mahabir Paudyal">
-            </div>
-            <h3>Mr. Mahabir Paudyal</h3>
-            <p class="hod-title">Head of Department (English)</p>
-        </div>
-        <div class="hod-card">
-            <div class="hod-img-wrap">
-                <img src="Chudamani-Pandey.png" alt="Dr. Chudamani Pandey">
-            </div>
-            <h3>Dr. Chudamani Pandey</h3>
-            <p class="hod-title">Head of Department (Nepali)</p>
-        </div>
-        <div class="hod-card">
-            <div class="hod-img-wrap">
-                <img src="Khagendra-Dhakal (1).png" alt="mr. Khagendra Dhakal">
-            </div>
-            <h3>Mr. Khagendra Dhakal</h3>
-            <p class="hod-title">Head of Department (Accounting)</p>
-        </div>
-        <div class="hod-card">
-            <div class="hod-img-wrap">
-                <img src="Yadav-Gautam.png" alt="Mr. Yadav Gautam">
-            </div>
-            <h3>Mr. Yadav Gautam</h3>
-            <p class="hod-title">Head of Department (Economics)</p>
-        </div>
-        <div class="hod-card">
-            <div class="hod-img-wrap">
-                <img src="Narayan-pokhrel.png" alt="Mr. Narayan Pokhrel">
-            </div>
-            <h3>Mr. Narayan Pokhrel</h3>
-            <p class="hod-title">Head of Department (Business Studies)</p>
-        </div>
-
-    </div>
-</section>
-<section id="mis" class="mis-section">
-    <h1 class="mis-heading">Management Information System (MIS)</h1>
-    <p class="mis-desc">
-        The Uniglobe MIS (Management Information System) is a digital platform that streamlines academic and administrative processes for students, teachers, and staff. It provides secure access to attendance, grades, resources, announcements, and more—making campus life more efficient and connected.
-    </p>
-    <a href="MIS.html" class="mis-login-btn">Go to MIS Login</a>
-</section>
-<section id="events" class="events-section">
-    <h2>Upcoming Events</h2>
-    <div class="events-list">
-        <div class="event-card">
-            <div class="event-date">
-                <span class="event-day">12</span>
-                <span class="event-month">Aug</span>
-            </div>
-            <div class="event-info">
-                <h3 class="event-title">Science Exhibition</h3>
-                <p class="event-desc">Showcase your innovative science projects and ideas. Open to all students. Prizes for the best exhibits!</p>
-            </div>
-        </div>
-        <div class="event-card">
-            <div class="event-date">
-                <span class="event-day">25</span>
-                <span class="event-month">Aug</span>
-            </div>
-            <div class="event-info">
-                <h3 class="event-title">Inter-College Debate</h3>
-                <p class="event-desc">Join the annual debate competition and represent Uniglobe. Registration closes a week before the event.</p>
-            </div>
-        </div>
-        <div class="event-card">
-            <div class="event-date">
-                <span class="event-day">5</span>
-                <span class="event-month">Sep</span>
-            </div>
-            <div class="event-info">
-                <h3 class="event-title">Teachers' Day Celebration</h3>
-                <p class="event-desc">A special program to honor our teachers with performances, awards, and refreshments.</p>
-            </div>
-        </div>
-    </div>
-</section>
-<section id="reviews" class="reviews-section">
-    <h2>Student Reviews</h2>
-    <div class="reviews-stats">
-        <div class="stat">
-            <span class="stat-number">4.8/5</span>
-            <span class="stat-label">Average Rating</span>
-        </div>
-        <div class="stat">
-            <span class="stat-number">150+</span>
-            <span class="stat-label">Reviews</span>
-        </div>
-        <div class="stat">
-            <span class="stat-number">98%</span>
-            <span class="stat-label">Recommend</span>
-        </div>
-    </div>
-    <div class="reviews-scroll-wrapper">
-        <button class="scroll-btn left" onclick="scrollReviews(-1)">&#8592;</button>
-        <div class="reviews-scroll" id="reviews-scroll">
-            <div class="review-card">
-                <img src="student1.jpg" alt="Student 1" class="review-face">
-                <div class="review-content">
-                    <p class="review-text">"Uniglobe has provided me with amazing opportunities and a supportive environment to grow."</p>
-                    <div class="review-meta">
-                        <span class="review-name">Aayush Shrestha</span>
-                        <span class="review-email">&lt;aayush@email.com&gt;</span>
-                    </div>
-                </div>
-            </div>
-            <div class="review-card">
-                <img src="student2.jpg" alt="Student 2" class="review-face">
-                <div class="review-content">
-                    <p class="review-text">"The faculty and facilities are top-notch. I highly recommend Uniglobe to every student."</p>
-                    <div class="review-meta">
-                        <span class="review-name">Sujata Karki</span>
-                        <span class="review-email">&lt;sujata@email.com&gt;</span>
-                    </div>
-                </div>
-            </div>
-            <div class="review-card">
-                <img src="student3.jpg" alt="Student 3" class="review-face">
-                <div class="review-content">
-                    <p class="review-text">"I love the vibrant student life and the focus on holistic development."</p>
-                    <div class="review-meta">
-                        <span class="review-name">Ramesh Thapa</span>
-                        <span class="review-email">&lt;ramesh@email.com&gt;</span>
-                    </div>
-                </div>
-            </div>
-            <div class="review-card">
-                <img src="student4.jpg" alt="Student 4" class="review-face">
-                <div class="review-content">
-                    <p class="review-text">"The MIS system makes everything so easy and transparent for us students."</p>
-                    <div class="review-meta">
-                        <span class="review-name">Priya Sharma</span>
-                        <span class="review-email">&lt;priya@email.com&gt;</span>
-                    </div>
-                </div>
-            </div>
-            <div class="review-card">
-                <img src="student5.jpg" alt="Student 5" class="review-face">
-                <div class="review-content">
-                    <p class="review-text">"Teachers are always ready to help and guide us. The campus is beautiful too!"</p>
-                    <div class="review-meta">
-                        <span class="review-name">Bikash Rai</span>
-                        <span class="review-email">&lt;bikash@email.com&gt;</span>
-                    </div>
-                </div>
-            </div>
-            <div class="review-card">
-                <img src="student6.jpg" alt="Student 6" class="review-face">
-                <div class="review-content">
-                    <p class="review-text">"I made lifelong friends and learned so much beyond textbooks."</p>
-                    <div class="review-meta">
-                        <span class="review-name">Sneha Lama</span>
-                        <span class="review-email">&lt;sneha@email.com&gt;</span>
-                    </div>
-                </div>
-            </div>
-            <div class="review-card">
-                <img src="student7.jpg" alt="Student 7" class="review-face">
-                <div class="review-content">
-                    <p class="review-text">"The events and clubs here are so engaging and fun!"</p>
-                    <div class="review-meta">
-                        <span class="review-name">Manish Adhikari</span>
-                        <span class="review-email">&lt;manish@email.com&gt;</span>
-                    </div>
-                </div>
-            </div>
-            <div class="review-card">
-                <img src="student8.jpg" alt="Student 8" class="review-face">
-                <div class="review-content">
-                    <p class="review-text">"Uniglobe's supportive teachers helped me achieve my goals."</p>
-                    <div class="review-meta">
-                        <span class="review-name">Sita Basnet</span>
-                        <span class="review-email">&lt;sita@email.com&gt;</span>
-                    </div>
-                </div>
-            </div>
-            <div class="review-card">
-                <img src="student9.jpg" alt="Student 9" class="review-face">
-                <div class="review-content">
-                    <p class="review-text">"The library and labs are well-equipped and accessible."</p>
-                    <div class="review-meta">
-                        <span class="review-name">Kiran Shrestha</span>
-                        <span class="review-email">&lt;kiran@email.com&gt;</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <button class="scroll-btn right" onclick="scrollReviews(1)">&#8594;</button>
-    </div>
-</section>
-<script>
-function scrollReviews(direction) {
-    const container = document.getElementById('reviews-scroll');
-    const card = container.querySelector('.review-card');
-    if (!card) return;
-    const scrollAmount = card.offsetWidth + 28; // 28px gap
-    container.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
-}
-</script>
-</body>
+              });
+                alert("Login Sucessfull  !");
+             })
+        </script>
+    </body>
 </html>

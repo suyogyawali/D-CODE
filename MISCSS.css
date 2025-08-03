@@ -1,31 +1,39 @@
 body {
-      font-family: Arial, sans-serif;
-      background-color: #bbe2e7;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-    }
+  font-family: 'Segoe UI', 'Montserrat', Arial, sans-serif;
+  background: linear-gradient(120deg, #bbe2e7 60%, #e0f7fa 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  font-size: 1.18em;
+}
 
-    .login-box {
-      background-color: white;
-      width: 400px;
-      padding: 50px;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.59);
-      text-align: center;
-    }
+ .login-box {
+  background: #fff;
+  width: 420px;
+  padding: 56px 38px 44px 38px;
+  border-radius: 18px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18);
+  text-align: center;
+  transition: box-shadow 0.2s;
+}
 
     .login-box img {
-      width: 250px;
-      margin-bottom: 20px;
-    }
+  width: 220px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(79,140,255,0.09);
+}
 
     .login-box h2 {
-      margin-bottom: 10px;
-      color: rgb(57, 52, 52);
-    }
+  margin-bottom: 12px;
+  color: #364341;
+  font-size: 2.1em;
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
 
     .login-box p {
       color: rgb(55, 52, 52);
